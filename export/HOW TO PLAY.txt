@@ -1,0 +1,46 @@
+RIDGELINE COMMAND  (test version 2)
+
+START
+  Unzip first, then double-click RidgelineCommand.exe. Nothing to install.
+  If Windows shows "Windows protected your PC": More info > Run anyway.
+  (The file is not signed, so Windows does not know it.)
+  Needs 64-bit Windows and a graphics card with Vulkan.
+  Slow? Menu > Settings > Graphics: lower the quality, turn global light off.
+
+THE IDEA
+  You command the army from above, and you can jump into any soldier or
+  vehicle and fight yourself. Hold the flags to drain the enemy's tickets.
+  In Skirmish you pick both countries, gear, weather, time and battle length.
+
+FROM ABOVE
+  Left click or drag     select squads
+  Right click            move there, ATTACK an enemy, or enter a house
+  G, then click          attack that enemy, or fight your way to that place
+  H stop    R retreat    B sandbags    F ride the unit (F again: back up)
+  WASD camera, wheel zoom, Q / E turn, - and = game speed (0.5 to 3)
+  Build a factory for vehicles and a helipad for gunships.
+
+ON FOOT
+  Mouse aim, left fire, right aim, R reload, V change the sight
+  Shift sprint, Space jump and climb, C crouch, Z lie down, Q / E lean
+  G grenade, Tab search bodies
+
+YOUR SQUAD WHILE YOU ARE ON FOOT
+  Middle mouse   look at an enemy or a place and click: attack or go there
+  H              on me
+  J              hold here
+  U              everyone nearby: attack or go there
+
+VEHICLES
+  WASD drive, mouse aim, left click fire, right click zoom
+  Tank: 1 / 2 change shell
+
+SCREEN SHAKES TOO MUCH?
+  Menu > Settings > Camera. Pick "Steady", or set explosion shake, shake while
+  aiming, flash, head movement, gun kick and aim drift one by one.
+
+CHANGE THE GAME'S NUMBERS (optional)
+  Copy a file from "config (examples)" into a folder called "config" next to
+  the .exe and edit it: weapon damage and ranges, prices, sight distances.
+
+All controls are in the main menu under Controls.

@@ -1,0 +1,68 @@
+{
+	"soldier": {
+		"walk": 1.6,
+		"run": 3.3,
+		"march": 4.9,
+		"sprint": 5.4,
+		"crouch": 1.35,
+		"prone": 0.55
+	},
+	"buy": {
+		"names": [
+			"Infantry squad",
+			"Battle tank",
+			"Gunship",
+			"Assault squad",
+			"Recon team",
+			"Engineers",
+			"Heavy weapons",
+			"Jeep",
+			"APC",
+			"Special forces"
+		],
+		"cost": [
+			200,
+			450,
+			600,
+			280,
+			240,
+			180,
+			320,
+			160,
+			340,
+			420
+		],
+		"time": [
+			7.0,
+			14.0,
+			14.0,
+			9.0,
+			8.0,
+			7.0,
+			10.0,
+			8.0,
+			12.0,
+			13.0
+		]
+	},
+	"health": {
+		"tank": 1000.0,
+		"jeep": 300.0,
+		"apc": 650.0,
+		"helicopter": 600.0,
+		"structures": [
+			3200.0,
+			1700.0,
+			2100.0,
+			1300.0,
+			900.0,
+			1500.0,
+			800.0
+		]
+	},
+	"speed": {
+		"tank": 14.0,
+		"jeep": 23.0,
+		"apc": 17.0
+	}
+}

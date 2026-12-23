@@ -1,0 +1,97 @@
+{
+ "people": {
+  "quill": {"name": "Colonel Mara Quill", "job": "Task force command"},
+  "tomas": {"name": "Tomas Vell", "job": "Miller, Millbrook"},
+  "ilse": {"name": "Ilse Vell", "job": "Scout in the hills"},
+  "wren": {"name": "Captain Wren", "job": "Gunship pilot"},
+  "voss": {"name": "Marshal Casimir Voss", "job": "Black Meridian"}
+ },
+ "world": "The Vell valley: three villages, one river, four hundred people. The Black Meridian, a private army for hire, wants the ridge and the dam above it. The villages asked the world for help. You are the help that came.",
+ "missions": [
+  {"people": 84, "who": "tomas", "quote": "They took the flour first. Then the truck. On Sunday they took my brother. We have eighty-four people in the cellars and no more bread. Please hurry.",
+   "stakes": "Hold a village and its families can walk out to the shelter. Lose it and they stay in the cellars."},
+  {"people": 76, "who": "quill", "quote": "The Meridian sits on the river and nobody crosses. The hospital in Old Town has two days of fuel left. Get me that crossing.",
+   "stakes": "Seventy-six patients and neighbours are waiting behind their line."},
+  {"people": 80, "who": "ilse", "quote": "I count the tanks from the orchard. Eleven went past me last night. They do not go around houses, they go through them.",
+   "stakes": "Stop the column in the storm, before it reaches the streets."},
+  {"people": 70, "who": "voss", "quote": "You rent soldiers with flags. I rent soldiers with contracts. Mine get paid tonight. Come up on the roofs and see what yours are worth.",
+   "stakes": "Ilse was caught with her radio. She is being held in Old Town with seventy others."},
+  {"people": 90, "who": "quill", "quote": "Voss wired the dam. If he loses the ridge he takes the valley with him. A hurricane is coming in and nothing can fly out. It ends here, today.",
+   "stakes": "Ninety people are still below the dam. Everyone you saved so far lives down there too."}
+ ],
+ "endings": [
+  "Tomas opened the mill again on Monday. The first loaf went to your squad.",
+  "The hospital has power. Four babies were born that week, all of them loud.",
+  "The column never reached the streets. The kids play on the wrecks now.",
+  "Ilse walked out of the town hall on her own feet and asked for a new radio.",
+  "The dam held. Voss was found on the ridge with an empty pistol and nobody left to pay."
+ ],
+ "radio": {
+  "start": [
+   {"who": "tomas", "m": 0, "text": "I can see your trucks from the mill! We hung a white sheet on every house with people in it."},
+   {"who": "quill", "m": 1, "text": "Command to all units. The hospital is counting on that crossing. Move out."},
+   {"who": "ilse", "m": 2, "text": "They are starting their engines. You have a few minutes, no more."},
+   {"who": "voss", "m": 3, "text": "Welcome to my town. Mind the windows."},
+   {"who": "quill", "m": 4, "text": "This is the last one. Take the ridge, and we all go home."},
+   {"who": "quill", "m": -1, "text": "Command to all units. Three villages out there, and people in all of them. Go get them."}
+  ],
+  "contact": [
+   {"who": "quill", "text": "First shots fired. Stay in cover, and stay together."},
+   {"who": "ilse", "text": "They have seen you. More are coming down the road."}
+  ],
+  "captured": [
+   {"who": "tomas", "text": "They are gone! People are coming out of the cellars!"},
+   {"who": "quill", "text": "Good work. Hold it until the families are out."},
+   {"who": "ilse", "text": "I see your flag from up here. It looks good."}
+  ],
+  "lost": [
+   {"who": "quill", "text": "We lost the village. There are still people in there. Take it back."},
+   {"who": "tomas", "text": "They are back. Everyone went down to the cellars again."}
+  ],
+  "safe": [
+   {"who": "tomas", "text": "The last family is on the road. Not one left behind. Thank you."},
+   {"who": "quill", "text": "Village is empty. Everyone is at the shelter."}
+  ],
+  "voss_mad": [
+   {"who": "voss", "text": "Enjoy the village. I was paid for the ridge."},
+   {"who": "voss", "text": "Double pay for the one who brings me their officer."}
+  ],
+  "voss_glad": [
+   {"who": "voss", "text": "You came all this way to lose a village. How sad."},
+   {"who": "voss", "text": "Tell the miller to get back to his cellar."}
+  ],
+  "winning": [
+   {"who": "quill", "text": "They are breaking. Keep the pressure on."},
+   {"who": "ilse", "text": "Some of them are running! They throw their rifles in the river!"}
+  ],
+  "losing": [
+   {"who": "quill", "text": "We cannot take many more losses. Make every man count."}
+  ],
+  "tank_kill": [
+   {"who": "ilse", "text": "That tank is burning! I felt it up here!"},
+   {"who": "quill", "text": "Enemy armor destroyed. Nice shooting."}
+  ],
+  "tank_lost": [
+   {"who": "quill", "text": "We lost a vehicle. Check for the crew."}
+  ],
+  "heli": [
+   {"who": "wren", "text": "Wren is in the air. Tell me who is bothering you."}
+  ],
+  "heli_lost": [
+   {"who": "wren", "text": "I am hit, I am going down! Find me a soft field!"}
+  ],
+  "base": [
+   {"who": "quill", "text": "They are at our base! Somebody get back here!"}
+  ],
+  "you_kill": [
+   {"who": "quill", "text": "Whoever is out there with that rifle, keep doing that."},
+   {"who": "ilse", "text": "I saw that. I will tell my father about you."}
+  ],
+  "won": [
+   {"who": "quill", "text": "It is over. We won. Listen to those church bells."}
+  ],
+  "defeat": [
+   {"who": "quill", "text": "Pull back, all units. We will come back for them."}
+  ]
+ }
+}

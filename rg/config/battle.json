@@ -1,0 +1,57 @@
+{
+	"economy": {
+		"base_income": 20.0,
+		"per_point": 22.0,
+		"per_depot": 16.0,
+		"max_supply": 6000.0,
+		"ai_income": [
+			0.7,
+			1.0,
+			1.3,
+			1.7
+		]
+	},
+	"powers": {
+		"names": [
+			"Artillery barrage",
+			"Airstrike",
+			"Smoke screen",
+			"Recon sweep",
+			"Paradrop",
+			"Field repair",
+			"Signature"
+		],
+		"cost": [
+			300,
+			500,
+			100,
+			150,
+			350,
+			200,
+			450
+		],
+		"cooldown": [
+			60.0,
+			90.0,
+			25.0,
+			40.0,
+			80.0,
+			45.0,
+			120.0
+		]
+	},
+	"ranks": {
+		"kills": [
+			0,
+			2,
+			5,
+			10
+		]
+	},
+	"sight": {
+		"soldier": 68.0,
+		"tank": 85.0,
+		"helicopter": 115.0,
+		"structure": 60.0
+	}
+}

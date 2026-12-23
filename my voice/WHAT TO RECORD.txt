@@ -1,0 +1,25 @@
+PUT YOUR RECORDINGS IN THIS FOLDER  (m4a, mp3, wav or ogg are all fine)
+
+HOW
+  Quiet room, no music, phone about 30 cm from your mouth.
+  For screams: hold it an arm's length away, or it will crackle.
+  Do each one 3 times, a little different. One long recording is fine too:
+  just leave 1 second of silence between them. I will cut it.
+
+SCREAMS AND PAIN  (most important)
+  hit       short grunt, like being punched
+  pain      longer scream, badly wounded
+  burning   panicked scream, 2-3 seconds
+  falling   scream while falling, ends suddenly
+  death     last scream or last breath
+  charge    battle cry, "AAAAH!"
+
+ACTIONS
+  breathing hard after running, jumping "hup", climbing effort
+
+SHOUTS  (any language you like)
+  Contact!   Grenade!   Reloading!   Cover me!   I'm hit!   Medic!
+  Tank!   Sniper!   Go go go!   Get down!   Incoming!   Nice shot!
+
+FILE NAMES
+  If you make separate files, name them like: hit1, hit2, pain1, grenade1

@@ -1,0 +1,20 @@
+# Godot cache
+.godot/
+# builds go to GitHub Releases, not into the code history
+export/*
+!export/HOW TO PLAY.txt
+!export/config (examples)/
+# test output
+logs/
+shots/
+# raw voice recordings stay on this PC
+my voice/*
+!my voice/WHAT TO RECORD.txt
+voice_raw/
+radio_raw/
+# old backups and one-time patch scripts
+wave1_scripts_backup/
+scripts_after_*/
+scripts_before_*/
+fix[0-9]*.py
+fix*.done
