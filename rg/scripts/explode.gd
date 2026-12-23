@@ -3,12 +3,15 @@ class_name Explode
 
 ## Big blast: damages units (Unit.apply_blast), breaks blocks, props and trees, pushes debris and ragdolls,
 ## digs a crater and calls FX. radius = lethal/effect radius (m), damage = peak damage.
-static func blast(pos: Vector3, radius: float, damage: float, src = null, crater := true) -> void:
+## safe_team: units of this team are not hurt, except src itself. Units' own weapons pass their team;
+## support strikes, barrels and burning wrecks leave it at -1 and hurt everybody.
+static func blast(pos: Vector3, radius: float, damage: float, src = null, crater := true, safe_team := -1) -> void:
 	radius = maxf(radius, 0.5)
 	# units
 	if Game.I != null:
 		for u in UnitGrid.near(pos, radius * 1.35 + 14.0):
 			if not is_instance_valid(u) or not u.alive: continue
+			if safe_team >= 0 and u.team == safe_team and u != src: continue
 			var reach: float = radius * 1.35 + u.radius()
 			if (u.aim_point() as Vector3).distance_to(pos) < reach or u.global_position.distance_to(pos) < reach:
 				u.apply_blast(pos, radius, damage, src)

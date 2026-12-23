@@ -839,8 +839,24 @@ func _drive(dt: float) -> void:
 	dust_l.emitting = moving and float(modules.tracks_l) > 0.0
 	dust_r.emitting = moving and float(modules.tracks_r) > 0.0
 
+## Own soldiers on foot in the way jump aside; they are never run over.
+func _warn_friends(fwd: Vector3) -> void:
+	var way := fwd * signf(speed)
+	var side := Vector3(way.z, 0, -way.x)
+	var ahead := 4.5 + absf(speed) * 0.7
+	var half := radius() * 0.5 + 0.8
+	for u in UnitGrid.near(global_position, ahead):
+		if not is_instance_valid(u) or not u.alive or u.team != team or u.kind != Kind.SOLDIER or u.vehicle != null: continue
+		var to: Vector3 = u.global_position - global_position
+		if absf(to.y) > 2.5: continue
+		var along := to.dot(way)
+		var off := to.dot(side)
+		if along < -3.5 or along > ahead or absf(off) > half: continue
+		u.jump_aside(side * (1.0 if off >= 0.0 else -1.0))
+
 ## Flatten what is in front: trees, fences, small props, enemy infantry, debris.
 func _crush_ahead(fwd: Vector3) -> void:
+	_warn_friends(fwd)
 	var c := global_position + fwd * signf(speed) * 3.9 + Vector3.UP * 0.9
 	var hits := U.sphere_query(c, 1.6, U.L_UNIT | U.L_DEBRIS | (U.L_WORLD if VehicleUtil.world() == null or not VehicleUtil.world().has_method("crush") else 0), false, 16)
 	for h in hits:
@@ -848,7 +864,7 @@ func _crush_ahead(fwd: Vector3) -> void:
 		if col == null or col == self or not is_instance_valid(col): continue
 		if col is Unit:
 			var u := col as Unit
-			if u.kind == Kind.SOLDIER and u.alive and absf(speed) > 2.0 and u.vehicle == null and (u.team != team or absf(speed) > 7.0):
+			if u.kind == Kind.SOLDIER and u.alive and absf(speed) > 2.0 and u.vehicle == null and u.team != team:
 				var hi := HitInfo.make(u.global_position + Vector3.UP * 0.5, fwd * signf(speed), 400.0, self)
 				hi.part = HitInfo.Part.STOMACH
 				hi.pen = 60.0

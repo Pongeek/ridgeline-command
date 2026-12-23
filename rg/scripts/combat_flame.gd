@@ -68,12 +68,12 @@ func spray(origin: Vector3, d: Vector3, muzzle: Vector3) -> void:
 	var wall := U.ray(origin, origin + d * REACH, U.L_WORLD | U.L_VEHICLE, [owner_s.get_rid()])
 	var reach := REACH if wall.is_empty() else origin.distance_to(wall.position)
 	for u in UnitGrid.near(origin, reach + 10.0):
-		if not is_instance_valid(u) or not u.alive or u == owner_s or u.vehicle != null: continue
+		if not is_instance_valid(u) or not u.alive or u.team == owner_s.team or u.vehicle != null: continue
 		var to: Vector3 = u.aim_point() - origin
 		var along := to.dot(d)
 		if along < 0.3 or along > reach + 1.5: continue
 		if (to - d * along).length() > 0.7 + along * 0.1 + (u.radius() if u.kind != Unit.Kind.SOLDIER else 0.0): continue
-		var h := HitInfo.make(u.aim_point(), d, 17.0 if u.team != owner_s.team else 5.0, owner_s)
+		var h := HitInfo.make(u.aim_point(), d, 17.0, owner_s)
 		h.pen = 100.0
 		h.weapon = Defs.FLAMETHROWER
 		if u.kind == Unit.Kind.SOLDIER:

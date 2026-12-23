@@ -92,13 +92,15 @@ func _grenade_done(g: CombatGrenade) -> void:
 	_gren_free.append(g)
 
 ## Frag grenade burst: blast + a ring of real fragments.
-func frag_burst(pos: Vector3, thrower) -> void:
-	Explode.blast(pos, 7.5, 190.0, thrower, true)
+func frag_burst(pos: Vector3, thrower, team := -1) -> void:
+	Explode.blast(pos, 7.5, 190.0, thrower, true, team)
 	stats.blasts += 1
 	for i in 18:
 		var d := Vector3(randf_range(-1, 1), randf_range(-0.15, 0.7), randf_range(-1, 1)).normalized()
 		var s := _spawn(pos + Vector3.UP * 0.15, d, FRAG, thrower)
-		if s != null: s.frag = true
+		if s != null:
+			s.frag = true
+			s.team = team
 
 # ------------------------------------------------------------------ spawning
 func _spawn(origin: Vector3, d: Vector3, w: Defs.Weapon, shooter) -> Shot:
@@ -427,7 +429,7 @@ func _detonate(s: Shot, p: Vector3, _n: Vector3) -> void:
 	stats.blasts += 1
 	var r: float = s.w.ex_radius if s.w.ex_radius > 0.0 else 3.0
 	var dmg: float = s.w.ex_damage if s.w.ex_damage > 0.0 else s.w.damage
-	Explode.blast(p, r, dmg, s.shooter if s.shooter != null and is_instance_valid(s.shooter) else null, r >= 4.0)
+	Explode.blast(p, r, dmg, s.shooter if s.shooter != null and is_instance_valid(s.shooter) else null, r >= 4.0, s.team)
 
 # ------------------------------------------------------------------ near misses
 func _near_miss(s: Shot, a: Vector3, b: Vector3, sp: float, cam_pos: Vector3, have_cam: bool) -> void:

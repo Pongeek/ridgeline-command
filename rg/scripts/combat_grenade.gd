@@ -3,6 +3,7 @@ extends RigidBody3D
 ## OWNER: combat agent. Thrown frag / smoke grenade (pooled by Ballistics).
 
 var thrower = null
+var team := -1               # kept apart: the thrower can be gone when it bursts
 var smoke := false
 var fuse := 0.0
 var live := false
@@ -57,6 +58,7 @@ func _init() -> void:
 
 func launch(pos: Vector3, vel: Vector3, thr, is_smoke: bool) -> void:
 	thrower = thr
+	team = thr.team if thr != null and is_instance_valid(thr) else -1
 	smoke = is_smoke
 	process_mode = Node.PROCESS_MODE_INHERIT
 	_body.material_override = U.mat(Color(0.55, 0.57, 0.55), 0.6, 0.3) if smoke else U.mat(Color(0.24, 0.27, 0.18), 0.7, 0.2)
@@ -101,7 +103,7 @@ func _physics_process(dt: float) -> void:
 			else:
 				var p := global_position
 				_finish()
-				if Ballistics.I != null: Ballistics.I.frag_burst(p, thrower if thrower != null and is_instance_valid(thrower) else null)
+				if Ballistics.I != null: Ballistics.I.frag_burst(p, thrower if thrower != null and is_instance_valid(thrower) else null, team)
 				return
 	elif _popped:
 		_after -= dt

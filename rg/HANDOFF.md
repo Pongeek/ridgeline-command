@@ -29,7 +29,7 @@ Wave 1 (map, soldiers, tank, helicopter, commander view) and wave 2 are both in 
 - Physics runs at 60 ticks; big battles are limited by the processor, not the graphics card.
 
 ## NEXT TIME: the owner's list (2026-12-23, asked for, NOT started)
-1. **Fall damage** (`soldier.gd` `_fall_damage`, `_move`; GRAV 16): hurts from 7.5 m/s = 1.8 m, breaks legs (60% each) from about 2.6 m.
+1. **DONE** (`FALL_SAFE`, `FALL_BREAK` in `soldier.gd`; test: `friendly_test`). **Fall damage** (`soldier.gd` `_fall_damage`, `_move`; GRAV 16): hurts from 7.5 m/s = 1.8 m, breaks legs (60% each) from about 2.6 m.
    Wanted: nothing under 5 m, light damage 5-7 m, broken legs only above about 7 m (5 m = 12.6 m/s, 7 m = 15 m/s). Update the tests that expect a fracture.
 2. **Normal is too hard**: `diff` only changes the enemy commander (`core_ai.gd`: money, unit limits, support). Soldier aim, reaction and damage are
    the same on every difficulty. Make enemy soldiers scale too (reaction, spread, burst, how many target the player); soften Normal, keep Hard.
@@ -48,7 +48,7 @@ Wave 1 (map, soldiers, tank, helicopter, commander view) and wave 2 are both in 
    - Enemy commander may use it only on Hard and above. Spread the house destruction over many frames, or the game freezes.
 8. **Snowstorm** (asked for, NOT started): a weather choice next to snow, like the desert sandstorm (`core_weather.gd`): white-out gusts, wind, drifting snow,
    shorter sight for both sides, slower walking, wind sound. Keep it thin from above so the commander can still see (same height trick as the sandstorm).
-9. **No team kills from vehicles** (asked for, NOT started): driving a jeep, APC or tank must not hurt or kill own soldiers (`tank.gd` `_crush_ahead`, `VehicleUtil.crush`);
+9. **DONE** (`safe_team` in `Explode.blast`, `Tank._warn_friends`, `Soldier.jump_aside`; test: `friendly_test`; your own grenade still hurts yourself). **No team kills from vehicles**: driving a jeep, APC or tank must not hurt or kill own soldiers (`tank.gd` `_crush_ahead`, `VehicleUtil.crush`);
    they get pushed aside or jump away. Own guns and shells (soldier, jeep, tank, gunship; direct hit and splash) do not hurt own units either (`ballistics.gd`, `explode.gd`).
    Support strikes (artillery, air strike, country strikes, nuke) STILL hurt own units. Grenades and mines: count as own weapons, so harmless to friends.
    Confirmed by the owner: this also covers first person on foot. The player's own bullets, grenades and rockets never hurt or kill own soldiers or vehicles.

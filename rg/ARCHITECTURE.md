@@ -60,7 +60,7 @@ World (world.gd) static I:  World.height(x,z) terrain only; World.ground(x,z)->V
   World.WATER_Y, World.is_water(x,z)->bool, World.HALF (map half size);
   build(); crater(at, radius, depth); roof_spots()->Array[Vector3] flat roofs a heli can land on;
   building_spots()->Array of {pos:Vector3, building:Building} positions inside buildings soldiers can garrison (windows).
-Explode (static): Explode.blast(pos, radius, damage, src=null, crater=true); Explode.hit_world(hit: Dictionary, damage, dir)->bool stops?
+Explode (static): Explode.blast(pos, radius, damage, src=null, crater=true, safe_team=-1); Explode.hit_world(hit: Dictionary, damage, dir)->bool stops?
 Building: hit_block(shape_idx, point, damage)->bool, blast(pos, radius, power)->int ; TreeProp: knock(from, force)
 
 Soldier (soldier.gd): setup(team, role, squad); vars role body(BodyHealth) yaw_deg pitch_deg stance suppression weapons weapon_idx

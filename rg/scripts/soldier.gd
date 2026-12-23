@@ -467,6 +467,7 @@ func _mantle_tick(dt: float) -> void:
 	global_position = Vector3(lerpf(_mant_a.x, _mant_b.x, h), y, lerpf(_mant_a.z, _mant_b.z, h))
 	velocity = Vector3.ZERO
 	_air_vy = 0.0
+	_air_top = -INF
 	if k >= 1.0:
 		_mant_t = -1.0
 		if stance == STAND and not _can_rise(STAND):
@@ -703,6 +704,7 @@ func exit_vehicle(pos: Vector3) -> void:
 	global_position = pos
 	velocity = Vector3.ZERO
 	_air_vy = 0.0
+	_air_top = -INF
 	_col.set_deferred("disabled", false)
 	for a in _hitboxes:
 		if is_instance_valid(a): a.collision_layer = U.L_HITBOX
@@ -1414,6 +1416,14 @@ func heal(amount: float) -> void:
 	if not alive: return
 	body.heal_all(amount)
 
+## A friendly vehicle is coming: hop out of its way. dir is flat, to the side of the vehicle.
+const ASIDE_SPD := 6.5
+var _aside_t := 0.0
+var _aside := Vector3.ZERO
+func jump_aside(dir: Vector3) -> void:
+	if _aside_t <= 0.0: _aside = dir      # keep the first side, no zigzag
+	_aside_t = 0.3
+
 func _move(dt: float) -> void:
 	if role == Defs.Role.ENGINEER:
 		_eng_t -= dt
@@ -1424,7 +1434,7 @@ func _move(dt: float) -> void:
 		_mantle_tick(dt)
 		return
 	# standing still on the floor: skip the (costly) slide most frames
-	if _was_floor and _wish == Vector3.ZERO and knocked_t <= 0.0 and absf(velocity.x) + absf(velocity.z) < 0.05 and velocity.y <= 0.0:
+	if _was_floor and _wish == Vector3.ZERO and _aside_t <= 0.0 and knocked_t <= 0.0 and absf(velocity.x) + absf(velocity.z) < 0.05 and velocity.y <= 0.0:
 		_idle_f += 1
 		if _idle_f % 8 != 0:
 			velocity.x = 0.0
@@ -1439,6 +1449,9 @@ func _move(dt: float) -> void:
 		and body.can_sprint() and stamina > (1.0 if sprinting else 20.0) and _act != "med" and not ads
 	if sprinting: spd = SPRINT * body.move_mult()
 	var target_v := wish * spd
+	if _aside_t > 0.0:
+		_aside_t -= dt
+		target_v = _aside * ASIDE_SPD
 	var hv := Vector3(velocity.x, 0.0, velocity.z)
 	var on_floor := is_on_floor()
 	var acc := 9.0 if on_floor else 1.5
@@ -1451,10 +1464,12 @@ func _move(dt: float) -> void:
 			velocity.y = maxf(velocity.y, -7.0)
 			chute.rotation.z = sin(Time.get_ticks_msec() * 0.0017 + get_instance_id() % 7) * 0.12
 		_air_vy = minf(_air_vy, velocity.y)
+		_air_top = maxf(_air_top, global_position.y)
 	else:
-		if not _was_floor and _air_vy < -7.5:
-			_fall_damage(-_air_vy)
+		if not _was_floor and chute == null and _air_vy < 0.0:
+			_fall_damage(-_air_vy, _air_top - global_position.y)
 		_air_vy = 0.0
+		_air_top = global_position.y
 		if chute != null:
 			chute.queue_free()
 			chute = null
@@ -1504,14 +1519,25 @@ func _try_step(motion: Vector3) -> void:
 		t.origin += col.get_travel()
 		global_transform = t
 
-func _fall_damage(speed: float) -> void:
-	var dmg := (speed - 7.5) * 11.0
+const FALL_SAFE := 5.0           # metres: no damage up to here
+const FALL_BREAK := 7.0          # metres: light damage up to here, broken legs above
+var _air_top := -INF             # highest point since the feet left the ground
+
+func _fall_damage(speed: float, drop: float) -> void:
+	# far soldiers move in long steps and gain a bit too much speed: never more than the drop gives
+	speed = minf(speed, sqrt(2.0 * GRAV * maxf(drop, 0.0)))
+	drop = speed * speed / (2.0 * GRAV)
+	if drop <= FALL_SAFE: return
+	var breaks := drop > FALL_BREAK
+	var dmg := (speed - 7.5) * 11.0 if breaks else 4.0 + (drop - FALL_SAFE) * 4.0
 	for p in [HitInfo.Part.LLEG, HitInfo.Part.RLEG]:
 		var h := HitInfo.make(global_position, Vector3.DOWN, dmg * randf_range(0.8, 1.2))
 		h.part = p
 		h.pen = 100.0
+		var was: bool = body.fracture[p]
 		body.apply(h)
-		if dmg > 18.0 and randf() < 0.6: body.fracture[p] = true
+		if breaks and randf() < 0.6: body.fracture[p] = true
+		elif not breaks: body.fracture[p] = was      # a short drop never breaks a leg
 	if speed > 17.0:
 		var h2 := HitInfo.make(global_position, Vector3.DOWN, (speed - 17.0) * 14.0)
 		h2.part = HitInfo.Part.THORAX
